@@ -20,6 +20,19 @@ window.TAYORI_L = (it) =>
 
 window.TAYORI = [
   {
+    date: "2026-12-04",
+    kind: "お知らせ",
+    app: "シア",
+    title: "多言語音声を、OpenAI から ElevenLabs の声に移します",
+    body: "OpenAI の音声合成の提供が 1 月で終わるため、多言語音声を ElevenLabs の声に切り替えます。先にサーバーの側で切り替え、そのあいだは選んでいた声に近い声で読みます。次のアップデートで声の一覧が新しくなるので、そのとき「朗読の声をえらぶ」から選び直してください。これまでに作った章の音声は、いまの声のまま聴けます。",
+    link: "scia/voice.html#h-voice",
+    en: {
+      kind: "Notice", app: "Scia",
+      title: "The multilingual voices are moving from OpenAI to ElevenLabs",
+      body: "OpenAI is ending its text-to-speech service in January, so the multilingual voices are moving to ElevenLabs. We switch on our servers first; until the next update, Scia reads with the closest match to the voice you chose. The next update brings a new list of voices — please choose again then, from Choose the reading voice. Chapters you have already made keep the voice they were read in."
+    }
+  },
+  {
     date: "2026-10-24",
     kind: "お知らせ",
     app: "シア",
