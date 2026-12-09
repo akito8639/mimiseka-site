@@ -20,6 +20,19 @@ window.TAYORI_L = (it) =>
 
 window.TAYORI = [
   {
+    date: "2026-12-09",
+    kind: "更新",
+    app: "シア",
+    title: "「今日のお題」が、毎日ひとつ届きます",
+    body: "シア 1.4 から、ホームに「今日のお題」が出ます。冬の朝の音、ふわふわしたもの。音や手ざわり、温度や香りから探すお題です。お題で撮った写真は、対話もそのお題から始まります。設定で、毎日決まった時刻に知らせることもできます。",
+    link: "scia/theme.html",
+    en: {
+      kind: "Update", app: "Scia",
+      title: "Today’s theme: one a day",
+      body: "From Scia 1.4, Home shows a theme for the day — the sounds of a winter morning, something fluffy — to find by sound, touch, warmth or scent. A photo taken for a theme starts its conversation from that theme, and you can have the theme arrive at a set time each day. The themes are in Japanese, so the card appears when the app is displayed in Japanese."
+    }
+  },
+  {
     date: "2026-12-04",
     kind: "お知らせ",
     app: "シア",

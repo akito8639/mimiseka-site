@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今日のお題 — ミミセカ シア</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../site.css?v=20261209a">
+<script src="../site.js?v=20261209a" defer></script>
+<link rel="icon" type="image/png" sizes="64x64" href="../brand/favicon.png">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">
+<meta name="theme-color" content="#F6F1E7">
+<link rel="alternate" hreflang="ja" href="https://mimiseka.jp/scia/theme.html">
+<link rel="alternate" hreflang="en" href="https://mimiseka.jp/en/scia/theme.html">
+<link rel="alternate" hreflang="x-default" href="https://mimiseka.jp/scia/theme.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ミミセカ">
+<meta property="og:title" content="今日のお題 — ミミセカ シア">
+<meta property="og:description" content="毎日ひとつ、音や手ざわり、温度や香りのお題が届きます。お題で撮った写真は、対話もそのお題から始まります（シア 1.4 から）。">
+<meta property="og:url" content="https://mimiseka.jp/scia/theme.html">
+<meta property="og:image" content="https://mimiseka.jp/brand/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="毎日ひとつ、音や手ざわり、温度や香りのお題が届きます。お題で撮った写真は、対話もそのお題から始まります（シア 1.4 から）。">
+<style>
+  .steps-list { list-style: none; max-width: 34em; margin: 0 auto; counter-reset: step; border-top: 1px solid var(--hair); }
+  .steps-list li { position: relative; padding: 16px 0; border-bottom: 1px solid var(--hair); counter-increment: step; }
+  .steps-list li::before { content: counter(step); position: absolute; left: 0; top: 18px; width: 2em; height: 2em; border-radius: 50%; border: 1px solid var(--hair); display: grid; place-items: center; font-family: var(--serif); font-size: 0.8rem; color: var(--shu); line-height: 1; }
+  .steps-list li > b { display: block; padding-left: 3.2em; font-family: var(--serif); font-weight: 700; font-size: 1.02rem; letter-spacing: 0.08em; color: var(--ink); margin-bottom: 2px; }
+  .steps-list li p { font-size: 0.88rem; color: var(--ink-2); }
+  .steps-list li p + p { margin-top: 6px; }
+  .prose { max-width: 34em; margin: 0 auto; font-size: 0.9rem; color: var(--ink-2); }
+  .prose p + p { margin-top: 12px; }
+  .prose b { color: var(--ink); font-weight: 700; }
+  .key { font-family: var(--serif); font-weight: 700; color: var(--ink); letter-spacing: 0.04em; }
+  .note-line { max-width: 34em; margin: 16px auto 0; font-size: 0.8rem; color: var(--ink-3); }
+  /* 言い添えておきたいこと。派手にせず、朱の細い縦線だけ */
+  .notice { max-width: 34em; margin: 16px auto 0; padding: 10px 0 10px 14px; border-left: 2px solid var(--shu); font-size: 0.84rem; color: var(--ink-2); }
+  .notice b { color: var(--ink); font-weight: 700; }
+  .more-center { text-align: center; margin-top: 26px; font-size: 0.86rem; }
+  /* 設定の行。名前（太字）と、選べるもの・効くところ */
+  .set-list { max-width: 34em; margin: 0 auto; border-top: 1px solid var(--hair); }
+  .set-list div { padding: 12px 0; border-bottom: 1px solid var(--hair); }
+  .set-list dt { font-family: var(--serif); font-weight: 700; color: var(--ink); letter-spacing: 0.04em; }
+  .set-list dd { margin: 2px 0 0; font-size: 0.86rem; color: var(--ink-2); }
+  .prose + .set-list, .prose + .steps-list { margin-top: 18px; }
+  .sec-sub { max-width: 34em; margin: 28px auto 10px; font-family: var(--serif); font-weight: 700; font-size: 0.98rem; letter-spacing: 0.08em; color: var(--ink); }
+  .step-art { margin: 10px 0 16px; }
+  .step-art svg { display: block; width: 100%; max-width: 360px; height: auto; margin-inline: auto; }
+  /* 番号の分だけ本文が右にずれているので、絵は番号の幅を打ち消して「頁の中央」に置く。
+     狭い幅では番号と重なるため、本文の列のままにする */
+
+  .step-art svg .ph { fill: var(--ground-raised); stroke: var(--ink-3); stroke-width: 1.5; }
+  .step-art svg .sc { fill: var(--ground-inset); stroke: var(--hair); stroke-width: 1; }
+  .step-art svg .bar { fill: var(--ink-3); opacity: 0.35; }
+  .step-art svg .barh { fill: var(--hair); }
+  .step-art svg .isl { fill: var(--ink-3); opacity: 0.55; }
+  .step-art svg .ln { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .step-art svg .hr { fill: none; stroke: var(--hair); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .step-art svg .ac { fill: none; stroke: var(--shu); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .step-art svg .acf { fill: var(--shu); }
+  .step-art svg .pf { fill: var(--ground-raised); stroke: var(--hair); stroke-width: 1.5; }
+  section > .step-art { margin: 6px 0 22px; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">本文へとばす</a>
+<nav class="topbar" aria-label="ページの位置"><a class="home" href="../index.html"><picture><source srcset="../brand/logo-line-dark.png" media="(prefers-color-scheme: dark)"><img src="../brand/logo-line.png" alt="ミミセカ" height="26"></picture></a><a href="index.html">シア</a><span class="lang"><a href="../en/scia/theme.html" hreflang="en" lang="en">English</a></span></nav>
+
+<header class="cover">
+  <div class="kicker">シア 1.4 から</div>
+  <h1 class="mid">毎日ひとつ、<span class="shu">お題</span>が届く。</h1>
+  <p class="one">冬の朝の音、ふわふわしたもの、旅の荷物。<br>音や手ざわり、温度や香りから、今日の一枚を探すきっかけです。画面を見なくても、撮りに行けるお題にしています。</p>
+</header>
+
+<div class="frame">
+<main id="main">
+
+  <section aria-labelledby="h-feel">
+    <h2 class="sec-head" id="h-feel">いつもの朝に、<br>耳をすます理由ができる</h2>
+    <p class="sec-note">今日のお題は「冬の朝の音」。いつもなら聞き流している音を、今日は探しに行きます。やかんが鳴りはじめて、そこで一枚。写真には、探した時間ごと残ります。</p>
+    <div class="talk" aria-label="お題から始まる対話の例">
+      <div class="bubble ai">「冬の朝の音」がお題だったんですね。このやかんの一枚に、どんな朝がありましたか？</div>
+      <div class="bubble me">台所がまだ寒くて、お湯が沸くのを待ってた。鳴りはじめる前の、小さい音が好きで。</div>
+      <div class="bubble ai">鳴りはじめる前の音。そのとき、どんなことを思っていましたか？</div>
+      <div class="bubble me">子どものころ、祖母の家でも同じ音がしてたなって。</div>
+    </div>
+    <div class="diary">
+      <div class="d-label">その夜の日記</div>
+      <div class="d-text">今日のお題は、冬の朝の音。台所でお湯が沸くのを待った。鳴りはじめる前の小さい音で、祖母の家の朝を思い出した。毎朝聞いているはずなのに、探したのは今日がはじめてだった。</div>
+      <div class="d-foot">お題がなければ撮らなかった一枚が、あとで読み返せる一日になります。</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-card">
+    <h2 class="sec-head" id="h-card">ホームに、今日のお題</h2>
+    <div class="step-art"><svg viewBox="0 0 360 200" role="img" aria-hidden="true" focusable="false"><g transform="translate(128,12)"><rect class="ph" x="0" y="0" width="104" height="176" rx="14"/><rect class="isl" x="39" y="6" width="26" height="5" rx="2.5"/><rect class="bar" x="12" y="20" width="30" height="4" rx="2"/><rect class="pf" x="8" y="30" width="88" height="76" rx="8"/><rect class="bar" x="15" y="38" width="22" height="3" rx="1.5"/><rect class="isl" x="15" y="47" width="58" height="6" rx="3"/><rect class="bar" x="15" y="60" width="68" height="3" rx="1.5"/><rect class="bar" x="15" y="68" width="46" height="3" rx="1.5"/><rect class="ac" x="14" y="80" width="37" height="16" rx="8" fill="none"/><rect class="bar" x="23" y="86.500" width="19" height="3" rx="1.5"/><rect class="hr" x="54" y="80" width="37" height="16" rx="8" fill="none"/><rect class="bar" x="63" y="86.500" width="19" height="3" rx="1.5"/><rect class="sc" x="8" y="114" width="42" height="38" rx="6"/><path class="hr" d="M12 148l12-14 8 7 5-4 10 11"/><rect class="sc" x="54" y="114" width="42" height="38" rx="6"/><path class="hr" d="M58 148l12-14 8 7 5-4 10 11"/><rect class="sc" x="14" y="160" width="76" height="12" rx="6"/><rect class="bar" x="22" y="164" width="14" height="4" rx="2"/><rect class="bar" x="45" y="164" width="14" height="4" rx="2"/><rect class="bar" x="68" y="164" width="14" height="4" rx="2"/></g></svg></div>
+    <div class="prose">
+      <p>ホームのいちばん上に、<span class="key">今日のお題</span>のカードが出ます。お題は日付ごとに決まっていて、夜の 0 時に、次の日のお題へ変わります。</p>
+    </div>
+    <dl class="set-list">
+      <div><dt>お題</dt><dd>たとえば「冬の朝の音」。短いひとことです。</dd></div>
+      <div><dt>たとえば</dt><dd>暖房の動きだす音、鳥の声、霜を踏む音。手がかりを三つ添えます。</dd></div>
+      <div><dt>感覚</dt><dd>触覚・聴覚・嗅覚・温度・味覚・気配・記憶のどれか。文字で出ます。</dd></div>
+      <div><dt>七十二候</dt><dd>その日の季節の名前と、読みがな。</dd></div>
+      <div><dt>外で探すお題です</dt><dd>外へ出て探す日にだけ、このひとことが出ます。</dd></div>
+    </dl>
+    <p class="note-line"><span class="key">お題を聞く</span>を押すと、カードの中身を声で読み上げます。七十二候は、読みがなで読みます。</p>
+  </section>
+
+  <section aria-labelledby="h-shoot">
+    <h2 class="sec-head" id="h-shoot">お題で撮って、話す</h2>
+    <ol class="steps-list">
+      <li>
+        <b>お題で撮る</b>
+        <div class="step-art"><svg viewBox="0 0 360 200" role="img" aria-hidden="true" focusable="false"><g transform="translate(56,12)"><rect class="ph" x="0" y="0" width="104" height="176" rx="14"/><rect class="isl" x="39" y="6" width="26" height="5" rx="2.5"/><rect class="bar" x="12" y="20" width="30" height="4" rx="2"/><rect class="pf" x="8" y="30" width="88" height="76" rx="8"/><rect class="bar" x="15" y="38" width="22" height="3" rx="1.5"/><rect class="isl" x="15" y="47" width="58" height="6" rx="3"/><rect class="bar" x="15" y="60" width="68" height="3" rx="1.5"/><rect class="bar" x="15" y="68" width="46" height="3" rx="1.5"/><rect class="hr" x="14" y="80" width="37" height="16" rx="8" fill="none"/><rect class="bar" x="23" y="86.500" width="19" height="3" rx="1.5"/><rect class="ac" x="54" y="80" width="37" height="16" rx="8" fill="none"/><rect class="bar" x="63" y="86.500" width="19" height="3" rx="1.5"/><rect class="sc" x="8" y="114" width="42" height="38" rx="6"/><path class="hr" d="M12 148l12-14 8 7 5-4 10 11"/><rect class="sc" x="54" y="114" width="42" height="38" rx="6"/><path class="hr" d="M58 148l12-14 8 7 5-4 10 11"/><rect class="sc" x="14" y="160" width="76" height="12" rx="6"/><rect class="bar" x="22" y="164" width="14" height="4" rx="2"/><rect class="bar" x="45" y="164" width="14" height="4" rx="2"/><rect class="bar" x="68" y="164" width="14" height="4" rx="2"/></g><path class="ac" d="M171 100h18m0 0-5-5m5 5-5 5"/><g transform="translate(200,12)"><rect class="ph" x="0" y="0" width="104" height="176" rx="14"/><rect class="isl" x="39" y="6" width="26" height="5" rx="2.5"/><rect class="sc" x="8" y="20" width="88" height="92" rx="6"/><path class="hr" d="M12 107l26-41 16 18 11-13 30 33"/><rect class="pf" x="18" y="25" width="68" height="14" rx="7"/><rect class="isl" x="27" y="30.500" width="50" height="3" rx="1.5"/><rect class="hr" x="12" y="138" width="26" height="13" rx="6.5" fill="none"/><rect class="hr" x="66" y="138" width="26" height="13" rx="6.5" fill="none"/><circle class="ac" cx="52" cy="144" r="13"/><rect class="sc" x="14" y="160" width="76" height="12" rx="6"/><rect class="bar" x="22" y="164" width="14" height="4" rx="2"/><rect class="bar" x="45" y="164" width="14" height="4" rx="2"/><rect class="bar" x="68" y="164" width="14" height="4" rx="2"/></g></svg></div>
+        <p>カードの<span class="key">お題で撮る</span>を押すと、カメラが開きます。画面の上に、今日のお題が出ています。</p>
+        <p>お題は数秒で小さな<span class="key">お題</span>の印になります。印を押すと、もう一度お題が出ます。外したいときは、出ているあいだに ✕ を押します。</p>
+      </li>
+      <li>
+        <b>思い出に保存</b>
+        <div class="step-art"><svg viewBox="0 0 360 200" role="img" aria-hidden="true" focusable="false"><g transform="translate(56,12)"><rect class="ph" x="0" y="0" width="104" height="176" rx="14"/><rect class="isl" x="39" y="6" width="26" height="5" rx="2.5"/><rect class="ac" x="28" y="14" width="48" height="14" rx="7" fill="none"/><rect class="barh" x="40" y="19" width="24" height="4" rx="2"/><rect class="sc" x="8" y="36" width="88" height="66" rx="6"/><path class="hr" d="M12 97l26-30 16 13 11-9 30 24"/><rect class="bar" x="12" y="110" width="80" height="4" rx="2"/><rect class="bar" x="12" y="120" width="70" height="4" rx="2"/><rect class="bar" x="12" y="130" width="52" height="4" rx="2"/><rect class="sc" x="12" y="144" width="80" height="16" rx="8"/><circle class="hr" cx="23" cy="152" r="6"/><path class="bar" d="M21 149l5 3-5 3z"/><rect class="bar" x="36" y="150" width="44" height="4" rx="2"/></g><path class="ac" d="M171 100h18m0 0-5-5m5 5-5 5"/><g transform="translate(200,12)"><rect class="ph" x="0" y="0" width="104" height="176" rx="14"/><rect class="isl" x="39" y="6" width="26" height="5" rx="2.5"/><rect class="hr" x="62" y="16" width="32" height="13" rx="6.5" fill="none"/><rect class="bar" x="70" y="21" width="16" height="3" rx="1.5"/><rect class="sc" x="8" y="34" width="88" height="50" rx="6"/><path class="hr" d="M12 79l26-22 16 10 11-7 30 18"/><rect class="bar" x="12" y="92" width="12" height="3" rx="1.5"/><rect class="isl" x="28" y="91" width="54" height="5" rx="2.5"/><rect class="pf" x="10" y="102" width="84" height="16" rx="6"/><rect class="bar" x="17" y="108.500" width="40" height="3" rx="1.5"/><rect class="bar" x="12" y="126" width="80" height="4" rx="2"/><rect class="bar" x="12" y="136" width="66" height="4" rx="2"/><rect class="sc" x="12" y="150" width="80" height="16" rx="8"/><circle class="hr" cx="23" cy="158" r="6"/><path class="bar" d="M21 155l5 3-5 3z"/><rect class="bar" x="36" y="156" width="44" height="4" rx="2"/></g></svg></div>
+        <p>いつもどおり撮って、<span class="key">思い出保存</span>を押します。お題は写真といっしょに残り、写真画面の撮影メモのすぐ上に出ます。</p>
+      </li>
+      <li>
+        <b>お題から、対話</b>
+        <div class="step-art"><svg viewBox="0 0 360 200" role="img" aria-hidden="true" focusable="false"><g transform="translate(56,12)"><rect class="ph" x="0" y="0" width="104" height="176" rx="14"/><rect class="isl" x="39" y="6" width="26" height="5" rx="2.5"/><rect class="ac" x="62" y="16" width="32" height="13" rx="6.5" fill="none"/><rect class="bar" x="70" y="21" width="16" height="3" rx="1.5"/><rect class="sc" x="8" y="34" width="88" height="50" rx="6"/><path class="hr" d="M12 79l26-22 16 10 11-7 30 18"/><rect class="bar" x="12" y="92" width="12" height="3" rx="1.5"/><rect class="isl" x="28" y="91" width="54" height="5" rx="2.5"/><rect class="pf" x="10" y="102" width="84" height="16" rx="6"/><rect class="bar" x="17" y="108.500" width="40" height="3" rx="1.5"/><rect class="bar" x="12" y="126" width="80" height="4" rx="2"/><rect class="bar" x="12" y="136" width="66" height="4" rx="2"/><rect class="sc" x="12" y="150" width="80" height="16" rx="8"/><circle class="hr" cx="23" cy="158" r="6"/><path class="bar" d="M21 155l5 3-5 3z"/><rect class="bar" x="36" y="156" width="44" height="4" rx="2"/></g><path class="ac" d="M171 100h18m0 0-5-5m5 5-5 5"/><g transform="translate(200,12)"><rect class="ph" x="0" y="0" width="104" height="176" rx="14"/><rect class="isl" x="39" y="6" width="26" height="5" rx="2.5"/><rect class="sc" x="30" y="20" width="44" height="30" rx="6"/><path class="hr" d="M34 45l13-14 8 6 5-4 15 11"/><rect class="pf" x="10" y="58" width="66" height="26" rx="8"/><rect class="isl" x="17" y="65" width="40" height="3" rx="1.5"/><rect class="bar" x="17" y="72" width="50" height="3" rx="1.5"/><rect class="sc" x="34" y="92" width="60" height="20" rx="8"/><rect class="bar" x="41" y="98" width="44" height="3" rx="1.5"/><rect class="bar" x="41" y="105" width="26" height="3" rx="1.5"/><rect class="pf" x="10" y="120" width="52" height="18" rx="8"/><rect class="bar" x="17" y="127.500" width="38" height="3" rx="1.5"/><rect class="ac" x="10" y="148" width="84" height="16" rx="8" fill="none"/><rect class="bar" x="18" y="154.500" width="44" height="3" rx="1.5"/><circle class="acf" cx="84" cy="156" r="6"/></g></svg></div>
+        <p>その写真ではじめて<span class="key">対話</span>を開くと、シアはお題のことから訊きはじめます。別の話をしたくなったら、そのまま話してください。シアは、あなたの話したいほうを聞きます。</p>
+      </li>
+    </ol>
+    <p class="note-line">お題は、カメラにいるあいだ掛かったままです。同じお題で、何枚でも撮れます。お題がつくのはシアのカメラで撮った写真で、写真アプリから選んだ写真にはつきません。</p>
+  </section>
+
+  <section aria-labelledby="h-fact">
+    <h2 class="sec-head" id="h-fact">お題は、きっかけ</h2>
+    <div class="prose">
+      <p>お題は入口です。説明も物語も、<b>写真に写っているもの</b>から書きます。お題に合わせて、写っていない音や匂いを書き足すことはありません。</p>
+      <p>説明では、お題に関わるものが写っていれば、それを先に述べます。物語では、どこから語りはじめるかの手がかりにします。お題と写真が合わないときは、写真のほうを取ります。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-notify">
+    <h2 class="sec-head" id="h-notify">毎日、知らせてもらう</h2>
+    <div class="step-art"><svg viewBox="0 0 360 200" role="img" aria-hidden="true" focusable="false"><g transform="translate(128,12)"><rect class="ph" x="0" y="0" width="104" height="176" rx="14"/><rect class="isl" x="39" y="6" width="26" height="5" rx="2.5"/><rect class="bar" x="36" y="24" width="32" height="3" rx="1.5"/><rect class="bar" x="30" y="32" width="44" height="12" rx="4"/><rect class="pf" x="8" y="58" width="88" height="34" rx="9"/><rect class="isl" x="14" y="65" width="11" height="11" rx="3.5"/><rect class="isl" x="30" y="65" width="30" height="3" rx="1.5"/><rect class="bar" x="30" y="73" width="58" height="3" rx="1.5"/><rect class="bar" x="30" y="81" width="38" height="3" rx="1.5"/><rect class="bar" x="36" y="166" width="32" height="3" rx="1.5"/></g></svg></div>
+    <div class="prose">
+      <p>設定の<span class="key">通知</span>にある<span class="key">今日のお題を知らせる</span>をオンにすると、選んだ時刻に、その日のお題が届きます。はじめはオフです。時刻は<span class="key">知らせる時刻</span>で変えられます。</p>
+      <p>続けた日数は数えません。撮らない日があっても、シアは何も言いません。お題は、撮りたくなった日のためのものです。</p>
+    </div>
+    <p class="note-line">お題は日本語で用意しています。アプリの表示が日本語のときに出ます。<span class="key">撮ることだけに使う</span>をオンにしているあいだは、出ません。</p>
+  </section>
+
+</main>
+</div>
+
+<section class="creed" aria-label="むすび">
+  <p class="creed-line">探しに行く理由が、<br>毎日ひとつ<br>——<em>届く</em>。</p>
+  <p class="more-center"><a href="howto.html">撮って、話して、日記になるまで →</a></p>
+  <a class="back" href="index.html">← シアのページへもどる</a>　<a class="back" href="howto.html">使い方の全体へ →</a>
+</section>
+
+<footer>
+  <div class="links">
+    <a href="../index.html">ミミセカ</a>
+    <a href="index.html">シア</a>
+    <a href="../lupe/index.html">ルペ</a>
+    <a href="../news.html">便り</a>
+    <a href="../about.html">私たち</a>
+    <a href="../accessibility.html">アクセシビリティ</a>
+    <a href="../contact.html">お問い合わせ</a>
+    <a href="https://privacy.mimiseka.jp">プライバシーポリシー</a>
+  </div>
+  <p class="copyright">© 2026 MimiSeka Project</p>
+</footer>
+</body>
+</html>
