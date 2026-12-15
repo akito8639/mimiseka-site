@@ -20,7 +20,7 @@ window.TAYORI_L = (it) =>
 
 window.TAYORI = [
   {
-    date: "2026-12-09",
+    date: "2026-12-15",
     kind: "更新",
     app: "シア",
     title: "「今日のお題」が、毎日ひとつ届きます",
