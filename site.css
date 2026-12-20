@@ -164,6 +164,10 @@ footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6p
 footer .links a { color: var(--ink-2); text-decoration: none; }
 footer .links a:hover { color: var(--shu); }
 footer p { max-width: 40em; margin: 6px auto 0; }
+/* ミミセカが運営する、ほかのサービス(エンスケ)。アプリの並び(.links)とは分けて、控えめに一行 */
+footer .sister { margin-top: 4px; font-size: 0.74rem; color: var(--ink-3); }
+footer .sister a { color: var(--ink-2); text-underline-offset: 3px; white-space: nowrap; }
+footer .sister a:hover { color: var(--shu); }
 footer .copyright { margin-top: 18px; font-size: 0.72rem; letter-spacing: 0.08em; color: var(--ink-3); }
 
 @media (max-width: 720px) {

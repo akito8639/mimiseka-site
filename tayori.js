@@ -1,5 +1,5 @@
 // ミミセカからの便り — 新しいものを上に足す。date は YYYY-MM-DD、kind は「イベント」「お知らせ」「更新」のどれか。
-// app はどのアプリの話か（"シア"／"ルペ"／null＝ブランド全体）。body は 1〜2 文。URL があれば link に。
+// app はどのアプリ・サービスの話か（"シア"／"ルペ"／"エンスケ"／null＝ブランド全体）。body は 1〜2 文。URL があれば link に。
 // 写真を添えるなら photo（photo/ 配下・横 1600px）と photoAlt（目を閉じた人にも伝わる説明・必須）、あれば caption。写真は便りのページにだけ出ます。
 // このファイルだけ書き換えれば、トップと便りのページの両方に出ます。
 // 頁の言語で項目を選ぶ。en が無いエントリは日本語のまま出る（翻訳待ちでも壊れない）
@@ -19,6 +19,19 @@ window.TAYORI_L = (it) =>
     ? Object.assign({}, it, it.en) : it;
 
 window.TAYORI = [
+  {
+    date: "2026-12-20",
+    kind: "お知らせ",
+    app: "エンスケ",
+    title: "飲み会の幹事を手伝う「エンスケ」をはじめました",
+    body: "日程、お店、会費。幹事がひとりで抱えがちな段取りを、まとめて引き受けるサービスです。参加する人は、お酒やアレルギーのほかに、車いすや補助犬、見え方や聞こえ方のことも、幹事にだけそっと伝えられます。だれもが気がねなく「行きます」と言える場にしたくて、つくりました。無料で、ログインはいりません。",
+    link: "https://ensuke.mimiseka.jp",
+    en: {
+      kind: "Notice", app: "Ensuke",
+      title: "Ensuke: a helper for drinking-party organizers",
+      body: "Dates, the venue, the fee — Ensuke takes on the arrangements an organizer usually carries alone. Besides drinks and allergies, guests can quietly let the organizer know about a wheelchair, an assistance dog, or how they see or hear. We made it so that everyone can say “I’ll come” without hesitation. Free, no sign-in, and in Japanese for now."
+    }
+  },
   {
     date: "2026-12-15",
     kind: "更新",
