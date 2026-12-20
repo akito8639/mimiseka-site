@@ -23,6 +23,8 @@ jobs:
   # 壊れたまま公開しないための門。落ちたら build も deploy も走らない。
   check:
     runs-on: ubuntu-latest
+    # 検査が固まっても、何時間も止まらないように（ふだんは 5 分ほど。check.mjs にも 1 頁ごとの上限がある）
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

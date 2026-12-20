@@ -60,79 +60,114 @@ for (const p of pages) {
 }
 if (vers.size > 1) errors.push(`CSS/JS の版がそろっていない: ${[...vers.keys()].join(' / ')}`);
 
+// ⏱ 時間の上限。GitHub の実行環境では WebKit がときどき固まり、検査が終わらなくなる
+//   （2026-12-04 に 6 時間、2026-12-20 に 3 回続けて）。上限がないと、どこで止まったかもログに残らない。
+//   1 頁 × 1 幅ごとに上限を置き、時間切れならブラウザを立ち上げ直して 1 回だけやり直す。
+//   2 回とも時間切れなら、その頁と幅を名指しして落とす。頁ごとに経過も出す（ログで止まった場所が分かる）。
+const STEP_MS = 60_000;
+const within = (ms, work) => {
+  let timer;
+  work.catch(() => {});   // 時間切れのあとで遅れて失敗しても、未処理の失敗にしない
+  return Promise.race([work, new Promise((_, rej) => { timer = setTimeout(() => rej(new Error(`${ms / 1000} 秒で時間切れ`)), ms); })])
+    .finally(() => clearTimeout(timer));
+};
+
+// 1 頁 × 1 幅を測る
+async function measure(page, p, w) {
+  await page.setViewportSize({ width: w, height: 900 });
+  const resp = await page.goto(base + p, { waitUntil: 'load' });
+  if (!resp || !resp.ok()) return { notOk: true };
+  await page.evaluate(() => document.fonts.ready);
+  // 遅延読み込みの画像を起こしてから測る（WebKit は Chromium より読み込みが遅い）
+  await page.evaluate(async () => {
+    const step = window.innerHeight;
+    for (let y = 0; y < document.body.scrollHeight; y += step) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); }
+    window.scrollTo(0, 0);
+    await Promise.all([...document.images].filter(i => !i.complete).map(i => i.decode().catch(() => {})));
+  });
+  await page.waitForTimeout(250);
+
+  return await page.evaluate((W) => {
+    const out = { over: [], images: [], collapsed: [], head: [], tail: [], ragged: 0 };
+    // 1. はみ出し
+    for (const el of document.querySelectorAll('body *')) {
+      const b = el.getBoundingClientRect();
+      if (b.width > 0 && b.right > W + 1) {
+        // 要素名だけでは直せない（どの文字列が溢れているか分からず、総当たりになる）。
+        // 中身の頭 24 字と実幅を添えて、ログから直接その箇所へ行けるようにする。
+        const txt = (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 24);
+        out.over.push(el.tagName + (el.className ? '.' + String(el.className).slice(0, 18) : '')
+          + ` ${Math.round(b.width)}px` + (txt ? ` 「${txt}」` : ''));
+        if (out.over.length > 4) break;
+      }
+    }
+    // 2. 画像と潰れた段
+    for (const img of document.querySelectorAll('img')) {
+      const b = img.getBoundingClientRect();
+      if (!img.complete || img.naturalWidth === 0) out.images.push('読めない: ' + img.getAttribute('src'));
+      else if (b.width < 24 || b.height < 24) out.collapsed.push('潰れた: ' + img.getAttribute('src') + ` (${Math.round(b.width)}x${Math.round(b.height)})`);
+    }
+    // 3. 禁則（行頭の句読点・行末の開きかっこ）—— 日本語の頁だけ。
+    //    英語は語の間で折れるので、この検査は意味を持たない。
+    if (!(document.documentElement.lang || '').toLowerCase().startsWith('ja')) return out;
+    const rg = document.createRange();
+    const OKEND = /[、。！？」』）—・  ]$/;
+    for (const el of document.querySelectorAll('p, li, dd, figcaption, h1, h2, h3')) {
+      if (el.querySelector('p, li')) continue;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let t, top = null, cur = '', lines = [];
+      while ((t = walker.nextNode())) {
+        for (let i = 0; i < t.length; i++) {
+          rg.setStart(t, i); rg.setEnd(t, i + 1);
+          const b = rg.getBoundingClientRect();
+          if (!b.height) continue;
+          if (top === null) top = b.top;
+          if (b.top > top + 1) { lines.push(cur); cur = ''; top = b.top; }
+          cur += t.data[i];
+        }
+      }
+      lines.push(cur);
+      for (let i = 1; i < lines.length; i++) {
+        const prev = lines[i - 1].trim(), next = lines[i].trim();
+        if (/^[、。！？」』）]/.test(next)) out.head.push(prev.slice(-8) + '⏎' + next.slice(0, 6));
+        if (/[「『（【]$/.test(prev)) out.tail.push(prev.slice(-6) + '⏎' + next.slice(0, 6));
+        if (!OKEND.test(prev) && !/^[「『（【]/.test(next)) out.ragged++;
+      }
+    }
+    return out;
+  }, w);
+}
+
 // ⚠️ Chromium だけでは足りない。Safari は `word-break: keep-all` のとき句読点でも折らず、
 // 長い一文がそのまま横にはみ出す（2026-09-30 に iPhone で発覚）。WebKit でも同じ検査をする。
 for (const [engineName, engine] of [['chromium', chromium], ['webkit', webkit]]) {
-const browser = await engine.launch();
-const ctx = await browser.newContext({ deviceScaleFactor: 1 });
-const page = await ctx.newPage();
+let browser, page;
+const open = async () => {
+  browser = await within(60_000, engine.launch());   // 立ち上げは頁の上限と別に
+  const ctx = await browser.newContext({ deviceScaleFactor: 1 });
+  page = await ctx.newPage();
+};
+const shut = () => within(15_000, browser.close()).catch(() => {});
+await open();
 
 for (const p of pages) {
+  const started = Date.now();
   for (const w of WIDTHS) {
-    await page.setViewportSize({ width: w, height: 900 });
-    const resp = await page.goto(base + p, { waitUntil: 'load' });
-    if (!resp || !resp.ok()) { errors.push(`開けない ${p}`); continue; }
-    await page.evaluate(() => document.fonts.ready);
-    // 遅延読み込みの画像を起こしてから測る（WebKit は Chromium より読み込みが遅い）
-    await page.evaluate(async () => {
-      const step = window.innerHeight;
-      for (let y = 0; y < document.body.scrollHeight; y += step) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); }
-      window.scrollTo(0, 0);
-      await Promise.all([...document.images].filter(i => !i.complete).map(i => i.decode().catch(() => {})));
-    });
-    await page.waitForTimeout(250);
-
-    const r = await page.evaluate((W) => {
-      const out = { over: [], images: [], collapsed: [], head: [], tail: [], ragged: 0 };
-      // 1. はみ出し
-      for (const el of document.querySelectorAll('body *')) {
-        const b = el.getBoundingClientRect();
-        if (b.width > 0 && b.right > W + 1) {
-          // 要素名だけでは直せない（どの文字列が溢れているか分からず、総当たりになる）。
-          // 中身の頭 24 字と実幅を添えて、ログから直接その箇所へ行けるようにする。
-          const txt = (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 24);
-          out.over.push(el.tagName + (el.className ? '.' + String(el.className).slice(0, 18) : '')
-            + ` ${Math.round(b.width)}px` + (txt ? ` 「${txt}」` : ''));
-          if (out.over.length > 4) break;
-        }
-      }
-      // 2. 画像と潰れた段
-      for (const img of document.querySelectorAll('img')) {
-        const b = img.getBoundingClientRect();
-        if (!img.complete || img.naturalWidth === 0) out.images.push('読めない: ' + img.getAttribute('src'));
-        else if (b.width < 24 || b.height < 24) out.collapsed.push('潰れた: ' + img.getAttribute('src') + ` (${Math.round(b.width)}x${Math.round(b.height)})`);
-      }
-      // 3. 禁則（行頭の句読点・行末の開きかっこ）—— 日本語の頁だけ。
-      //    英語は語の間で折れるので、この検査は意味を持たない。
-      if (!(document.documentElement.lang || '').toLowerCase().startsWith('ja')) return out;
-      const rg = document.createRange();
-      const OKEND = /[、。！？」』）—・  ]$/;
-      for (const el of document.querySelectorAll('p, li, dd, figcaption, h1, h2, h3')) {
-        if (el.querySelector('p, li')) continue;
-        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-        let t, top = null, cur = '', lines = [];
-        while ((t = walker.nextNode())) {
-          for (let i = 0; i < t.length; i++) {
-            rg.setStart(t, i); rg.setEnd(t, i + 1);
-            const b = rg.getBoundingClientRect();
-            if (!b.height) continue;
-            if (top === null) top = b.top;
-            if (b.top > top + 1) { lines.push(cur); cur = ''; top = b.top; }
-            cur += t.data[i];
-          }
-        }
-        lines.push(cur);
-        for (let i = 1; i < lines.length; i++) {
-          const prev = lines[i - 1].trim(), next = lines[i].trim();
-          if (/^[、。！？」』）]/.test(next)) out.head.push(prev.slice(-8) + '⏎' + next.slice(0, 6));
-          if (/[「『（【]$/.test(prev)) out.tail.push(prev.slice(-6) + '⏎' + next.slice(0, 6));
-          if (!OKEND.test(prev) && !/^[「『（【]/.test(next)) out.ragged++;
-        }
-      }
-      return out;
-    }, w);
-
     const at = `${p} @${w} (${engineName})`;
+    let r = null;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try { r = await within(STEP_MS, measure(page, p, w)); break; }
+      catch (e) {
+        const why = String(e.message).split('\n')[0];
+        console.log(`⏱ ${at}: ${attempt} 回目 ${why}`);
+        await shut();
+        await open();
+        if (attempt === 2) errors.push(`時間切れ・失敗 ${at}: ${why}（2 回とも）`);
+      }
+    }
+    if (!r) continue;
+    if (r.notOk) { errors.push(`開けない ${p}`); continue; }
+
     if (r.over.length) errors.push(`はみ出し ${at}: ${r.over.join(', ')}`);
     for (const m of r.images) errors.push(`画像 ${at}: ${m}`);
     for (const m of r.collapsed) errors.push(`画像 ${at}: ${m}`);
@@ -140,9 +175,10 @@ for (const p of pages) {
     for (const m of r.tail.slice(0, 3)) errors.push(`行末に開きかっこ ${at}: ${m}`);
     if (r.ragged) warns.push(`句読点以外での折り返し ${at}: ${r.ragged} 箇所`);
   }
+  console.log(`· ${engineName} ${p} ${((Date.now() - started) / 1000).toFixed(1)} 秒`);
 }
 
-await browser.close();
+await shut();
 }
 server.close();
 
@@ -152,3 +188,4 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(`\n✓ ${pages.length} 頁 × ${WIDTHS.length} 幅 × 2 エンジン（Chromium / WebKit）、問題なし`);
+process.exit(0);   // 片付けきれないブラウザの子が残っても、検査は終える
