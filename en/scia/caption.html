@@ -28,13 +28,15 @@
   .steps-list { list-style: none; max-width: 34em; margin: 0 auto; counter-reset: step; border-top: 1px solid var(--hair); }
   .steps-list li { position: relative; padding: 16px 0; border-bottom: 1px solid var(--hair); counter-increment: step; }
   .steps-list li::before { content: counter(step); position: absolute; left: 0; top: 18px; width: 2em; height: 2em; border-radius: 50%; border: 1px solid var(--hair); display: grid; place-items: center; font-family: var(--serif); font-size: 0.8rem; color: var(--shu); line-height: 1; }
-  .steps-list li b { display: block; padding-left: 3.2em; font-family: var(--serif); font-weight: 700; font-size: 1.02rem; letter-spacing: 0.08em; color: var(--ink); margin-bottom: 2px; }
+  /* 題の b だけ。文中の b（注意書きなど）まで段にしない */
+  .steps-list li > b { display: block; padding-left: 3.2em; font-family: var(--serif); font-weight: 700; font-size: 1.02rem; letter-spacing: 0.08em; color: var(--ink); margin-bottom: 2px; }
   .steps-list li p { font-size: 0.88rem; color: var(--ink-2); }
   .steps-list li p + p { margin-top: 6px; }
+  .steps-list li p b { color: var(--ink); font-weight: 700; }
   .prose { max-width: 34em; margin: 0 auto; font-size: 0.9rem; color: var(--ink-2); }
   .prose p + p { margin-top: 12px; }
   .prose b { color: var(--ink); font-weight: 700; }
-  .prose .key { font-family: var(--serif); font-weight: 700; color: var(--ink); letter-spacing: 0.04em; }
+  .key { font-family: var(--serif); font-weight: 700; color: var(--ink); letter-spacing: 0.04em; }
   .note-line { max-width: 34em; margin: 16px auto 0; font-size: 0.8rem; color: var(--ink-3); }
   /* 言い添えておきたいこと。派手にせず、朱の細い縦線だけ */
   .notice { max-width: 34em; margin: 16px auto 0; padding: 10px 0 10px 14px; border-left: 2px solid var(--shu); font-size: 0.84rem; color: var(--ink-2); }
