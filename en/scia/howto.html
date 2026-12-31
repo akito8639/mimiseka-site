@@ -42,7 +42,6 @@
   /* プランの錠に当たる前に伝える忠告。派手にせず、朱の細い縦線だけ */
   .notice { margin: 12px 0 0; padding: 10px 0 10px 14px; border-left: 2px solid var(--shu); font-size: 0.84rem; color: var(--ink-2); }
   .notice b { color: var(--ink); font-weight: 700; }
-  .more-center { text-align: center; margin-top: 26px; font-size: 0.86rem; }
   /* 画面の写し（スクリーンショット）。枠は髪線だけ・影は足さない */
   .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; max-width: 34em; margin: 26px auto 0; }
   .shot { margin: 0; }
@@ -64,6 +63,29 @@
   .step-art svg .ac { fill: none; stroke: var(--shu); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .step-art svg .acf { fill: var(--shu); }
   .step-art svg .pf { fill: var(--ground-raised); stroke: var(--hair); stroke-width: 1.5; }
+  /* ほかの使い方への入口。左に種類、右に頁の題とひとこと。行ぜんたいが押せる */
+  .guide-group { display: grid; grid-template-columns: 8.5em 1fr; max-width: 38em; margin: 0 auto; border-top: 1px solid var(--hair); }
+  .guide-group:last-child { border-bottom: 1px solid var(--hair); }
+  .guide-group h3 { padding: 17px 12px 0 0; font-family: var(--serif); font-weight: 700; font-size: 0.88rem; letter-spacing: 0.01em; color: var(--ink-2); line-height: 1.8; }
+  .guide-group ul { list-style: none; }
+  .guide-group li + li { border-top: 1px solid var(--hair); }
+  .guide-group a { display: block; position: relative; padding: 14px 28px 14px 0; color: var(--ink); text-decoration: none; }
+  .guide-group a::after { content: ""; position: absolute; right: 6px; top: 50%; width: 7px; height: 7px; margin-top: -4px; border-top: 1.5px solid var(--shu); border-right: 1.5px solid var(--shu); transform: rotate(45deg); }
+  .guide-group .g-title { display: block; font-family: var(--serif); font-weight: 700; font-size: 0.98rem; letter-spacing: 0.01em; line-height: 1.8; }
+  .guide-group .g-desc { display: block; font-size: 0.8rem; color: var(--ink-2); line-height: 1.8; }
+  .guide-group a:hover .g-title { color: var(--shu); }
+  /* 困りごと。症状を見出しにして、目でも、VoiceOver の見出し移動でも、拾えるようにする */
+  .trouble { max-width: 38em; margin: 26px auto 0; border-top: 1px solid var(--hair); }
+  .trouble-item { padding: 18px 0; border-bottom: 1px solid var(--hair); }
+  .trouble-item h3 { font-family: var(--serif); font-weight: 700; font-size: 0.98rem; letter-spacing: 0.01em; line-height: 1.8; margin-bottom: 4px; }
+  .trouble-item p { font-size: 0.86rem; color: var(--ink-2); }
+  .trouble-more { max-width: 38em; margin: 24px auto 0; }
+  .trouble-more p { font-size: 0.82rem; color: var(--ink-2); }
+  .trouble-more p + p { margin-top: 8px; }
+  @media (max-width: 560px) {
+    .guide-group { grid-template-columns: 1fr; }
+    .guide-group h3 { padding: 16px 0 0; font-size: 0.8rem; }
+  }
 </style>
 </head>
 <body>
@@ -135,16 +157,62 @@
     <p class="note-line">A photo you have not talked about can still be written: press the pencil beside the title and choose <span class="key">generate automatically</span> (ten styles; the ones marked with a lock open on higher plans). Writing and keeping something in your own words has no limit at all.</p>
   </section>
 
-  <p class="more-center"><a href="theme.html">Taking and talking about a photo, with one theme a day →</a><br><a href="camera.html">Getting more from the camera →</a><br><a href="caption.html">Giving a photograph words, with VoiceOver →</a><br><a href="lookback.html">Looking back on what you have gathered, and giving it →</a><br><a href="letters.html">Letters made from words you have kept →</a><br><a href="book.html">Binding chapters into a book →</a><br><a href="voice.html">Tuning the voice and the reading to you →</a><br><a href="translate.html">Translating a story into English →</a><br><a href="outside.html">Before you open the app — from the Home Screen and Control Centre →</a></p>
+  <section class="tight" aria-labelledby="h-more">
+    <h2 class="sec-head" id="h-more">More you can do</h2>
+    <p class="sec-note">Once you have settled in, start wherever you are curious.</p>
+    <div>
+      <div class="guide-group">
+        <h3>Taking photos</h3>
+        <ul>
+          <li><a href="theme.html"><span class="g-title">Today’s theme</span> <span class="g-desc">One theme a day, to photograph and talk about (when the app is in Japanese).</span></a></li>
+          <li><a href="camera.html"><span class="g-title">Getting more from the camera</span> <span class="g-desc">Portraits, colour tones, and a timer that counts aloud.</span></a></li>
+          <li><a href="caption.html"><span class="g-title">Giving a photograph words</span> <span class="g-desc">For VoiceOver users. Photos you can find again by a word.</span></a></li>
+        </ul>
+      </div>
+      <div class="guide-group">
+        <h3>Keeping and giving</h3>
+        <ul>
+          <li><a href="lookback.html"><span class="g-title">Looking back, and giving</span> <span class="g-desc">Find a day by date or place, and hand it on as a photo to listen to.</span></a></li>
+          <li><a href="letters.html"><span class="g-title">Letters arrive</span> <span class="g-desc">Words you have kept come back to you as letters.</span></a></li>
+          <li><a href="book.html"><span class="g-title">Making a book</span> <span class="g-desc">Chapters you choose, bound into one you can listen through.</span></a></li>
+        </ul>
+      </div>
+      <div class="guide-group">
+        <h3>Made for you</h3>
+        <ul>
+          <li><a href="voice.html"><span class="g-title">Tuning the voice and the reading</span> <span class="g-desc">The reading speed, and choosing a voice.</span></a></li>
+          <li><a href="translate.html"><span class="g-title">Translating into English</span> <span class="g-desc">Translate a story and its description, and listen in an English voice.</span></a></li>
+          <li><a href="outside.html"><span class="g-title">From outside the app</span> <span class="g-desc">Straight from the Home Screen and Control Centre.</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <section class="tight" aria-labelledby="h-help">
     <h2 class="sec-head" id="h-help">If you get stuck</h2>
-    <div class="prose">
-      <p><b>Nothing shows in the camera.</b> Camera access may be off. Press <span class="key">Open Settings</span> on that screen and turn the camera on.</p>
-      <p><b>Scia asks for access to Photos when you try to take one.</b> In the same way, press <span class="key">Open Settings</span> and set Photos to “Full Access”.</p>
-      <p><b>A story or diary will not be written.</b> Writing needs a connection, so please try again where you have a signal. If you are connected and it still does not work, you may have used up this week’s allowance. What is left is shown under <span class="key">Plan</span> in <span class="key">Settings</span>.</p>
-      <p><b>You cannot hear anything.</b> Try turning up the iPhone’s volume first. Descriptions, stories and diaries are read aloud even in silent mode, but there is a setting that keeps spoken guidance and voice samples quiet while the phone is silent. You can change it under <span class="key">When you listen</span> in <span class="key">Settings</span>.</p>
-      <p><b>Your plan has gone after changing phones.</b> Open the purchase screen from <span class="key">Plan</span> in <span class="key">Settings</span> and press <span class="key">Restore Purchases</span>. You need the same Apple Account you bought it with.</p>
+    <div class="trouble">
+      <div class="trouble-item">
+        <h3>Nothing shows in the camera</h3>
+        <p>Camera access may be off. Press <span class="key">Open Settings</span> on that screen and turn the camera on.</p>
+      </div>
+      <div class="trouble-item">
+        <h3>Scia asks for access to Photos when you try to take one</h3>
+        <p>In the same way, press <span class="key">Open Settings</span> and set Photos to “Full Access”.</p>
+      </div>
+      <div class="trouble-item">
+        <h3>A story or diary will not be written</h3>
+        <p>Writing needs a connection, so please try again where you have a signal. If you are connected and it still does not work, you may have used up this week’s allowance. What is left is shown under <span class="key">Plan</span> in <span class="key">Settings</span>.</p>
+      </div>
+      <div class="trouble-item">
+        <h3>You cannot hear anything</h3>
+        <p>Try turning up the iPhone’s volume first. Descriptions, stories and diaries are read aloud even in silent mode, but there is a setting that keeps spoken guidance and voice samples quiet while the phone is silent. You can change it under <span class="key">When you listen</span> in <span class="key">Settings</span>.</p>
+      </div>
+      <div class="trouble-item">
+        <h3>Your plan has gone after changing phones</h3>
+        <p>Open the purchase screen from <span class="key">Plan</span> in <span class="key">Settings</span> and press <span class="key">Restore Purchases</span>. You need the same Apple Account you bought it with.</p>
+      </div>
+    </div>
+    <div class="trouble-more">
       <p>There is a guide inside the app as well, under “Getting started” in <span class="key">Settings</span>, to look at whenever you like. It reads aloud as it goes, with a diagram of each screen.</p>
       <p>What the free plan covers, the prices, and how to cancel are on the <a href="https://privacy.mimiseka.jp/support-en.html">support page</a>. If that still does not answer it, please do write through the <a href="../contact.html">contact form</a>.</p>
     </div>
