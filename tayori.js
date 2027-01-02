@@ -20,6 +20,18 @@ window.TAYORI_L = (it) =>
 
 window.TAYORI = [
   {
+    date: "2027-01-02",
+    kind: "お知らせ",
+    app: "シア",
+    title: "シアが、iPad と iPhone Duo の広い画面に対応します",
+    body: "次のアップデート 1.4.2 で、シアが iPad と iPhone Duo の広い画面に合わせた並びになります。写真と文章が左右に並び、Duo は開くと見開きになります。半分開いて机に置けば、上の面に写真、下の面にいま読まれている文が出ます。いまは App Store の審査を待っているところです。公開したら、この便りでお知らせします。",
+    en: {
+      kind: "Notice", app: "Scia",
+      title: "Scia is coming to iPad and iPhone Duo",
+      body: "With the next update, 1.4.2, Scia lays itself out for the wider screens of iPad and iPhone Duo. Photo and words sit side by side, and an opened Duo becomes a two-page spread. Set it half open on a table, and the photo stands on the upper half while the line being read shows on the lower. The update is waiting for App Store review now; we will post here when it is out."
+    }
+  },
+  {
     date: "2026-12-20",
     kind: "お知らせ",
     app: "エンスケ",
